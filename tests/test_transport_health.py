@@ -37,6 +37,12 @@ def _bare_coordinator() -> GoveeCoordinator:
     # __init__ so the control path can run without an AttributeError.
     coord._lan_write_misses = {}
     coord._lan_write_suppressed_until = {}
+    # async_control_device drops a scene report still waiting for its library.
+    coord._pending_scene_codes = {}
+    coord._scene_report_hold_until = {}
+    coord._mode_changes_in_flight = {}
+    coord._guessed_scenes = {}
+    coord._pending_scene_clears = {}
     return coord
 
 

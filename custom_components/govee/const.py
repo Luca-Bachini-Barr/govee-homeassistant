@@ -303,6 +303,11 @@ RIPPLE_FLOW_SKUS: Final = frozenset({"H60B0"})
 # (issue #213: the H66A0 kept HA's optimistic ON while the app ran another
 # mode). Add a model only once a capture confirms its report.
 DREAMVIEW_STATE_FROM_FRAMES_SKUS: Final = frozenset({"H66A0", "H6099"})
+# SKUs whose scene select follows the light's own ``aa 05`` mode report: mode
+# 04 carries the running scene's library code (also for a scene picked in the
+# Govee app), 0x13/0x15 end the scene. Captured on an H1AB1 (#332). Add a
+# model only once a capture confirms its report.
+SCENE_STATE_FROM_FRAMES_SKUS: Final = frozenset({"H1AB1"})
 
 # Colour-temperature range of those zones, the fixture's whole-device
 # colorTemperatureK range. The frame builder clamps to it.
@@ -533,6 +538,11 @@ MQTT_STATUS_QUERY_EXCLUDED_SKUS: Final = frozenset({"H5110", "H5220", "H5111", "
 # without producing the "UI flipflop" that longer windows would. MQTT push
 # confirmations clear the window early.
 OPTIMISTIC_GRACE_CAP_SECONDS: Final = 15
+
+# After a failed scene-library fetch (the sceneCode -> scene lookup behind
+# scene reports in ``aa 05 04`` frames), wait this long before a reported
+# scene may ask for the SKU's library again.
+SCENE_LIBRARY_RETRY_SECONDS: Final = 600
 
 # How often (seconds) the coordinator re-checks the Govee account device list to
 # pick up devices added after startup (issue #101). Throttled well above the
